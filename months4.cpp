@@ -1,10 +1,12 @@
 ﻿// months4.cpp : Этот файл содержит функцию "main". Здесь начинается и заканчивается выполнение программы.
 //
 
-#include <iostream>  
+#include <iostream>
+#include <string>
+
 using namespace std;
 
-// Создаем перечисление для месяцев  
+// Перечисление для месяцев
 enum class Month {
     January = 1,
     February,
@@ -20,45 +22,69 @@ enum class Month {
     December
 };
 
-// Функция для получения названия месяца  
-string getMonthName(int number) {
-    switch (number) {
-    case 1: return "Январь";
-    case 2: return "Февраль";
-    case 3: return "Март";
-    case 4: return "Апрель";
-    case 5: return "Май";
-    case 6: return "Июнь";
-    case 7: return "Июль";
-    case 8: return "Август";
-    case 9: return "Сентябрь";
-    case 10: return "Октябрь";
-    case 11: return "Ноябрь";
-    case 12: return "Декабрь";
-    default: return "Неправильный номер!";
-    }
-}
-
 int main() {
-    setlocale(LC_ALL, "Rus");
-    int monthNumber;
+    setlocale(LC_ALL, "Rus");  // Для корректного отображения кириллицы
+    int input;
 
-    do {
+    while (true) {
         cout << "Введите номер месяца: ";
-        cin >> monthNumber;
+        cin >> input;
 
-        if (monthNumber == 0) {
-            cout << "Ошибка." << endl;
+        // Выход из программы
+        if (input == 0) {
+            cout << "До свидания!" << endl;
             break;
         }
 
-        if (monthNumber >= 1 && monthNumber <= 12) {
-            cout << getMonthName(monthNumber) << endl;
+        // Проверка на корректность ввода (1–12)
+        if (input < 1 || input > 12) {
+            cout << "Неправильный номер!" << endl;
+            continue;
         }
-        else {
-            cout << "Ошибка! Введите число от 1 до 12." << endl;
+
+        // Явное приведение типа int → Month
+        Month month = static_cast<Month>(input);
+
+        // Обработка через switch-case
+        switch (month) {
+        case Month::January:
+            cout << "Январь" << endl;
+            break;
+        case Month::February:
+            cout << "Февраль" << endl;
+            break;
+        case Month::March:
+            cout << "Март" << endl;
+            break;
+        case Month::April:
+            cout << "Апрель" << endl;
+            break;
+        case Month::May:
+            cout << "Май" << endl;
+            break;
+        case Month::June:
+            cout << "Июнь" << endl;
+            break;
+        case Month::July:
+            cout << "Июль" << endl;
+            break;
+        case Month::August:
+            cout << "Август" << endl;
+            break;
+        case Month::September:
+            cout << "Сентябрь" << endl;
+            break;
+        case Month::October:
+            cout << "Октябрь" << endl;
+            break;
+        case Month::November:
+            cout << "Ноябрь" << endl;
+            break;
+        case Month::December:
+            cout << "Декабрь" << endl;
+            break;
         }
-    } while (true);
+    }
 
     return 0;
 }
